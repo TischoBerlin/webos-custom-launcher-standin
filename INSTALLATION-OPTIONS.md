@@ -43,3 +43,24 @@ The JavaScript checksums have been verified against the recovered patch. The ful
 ## Obtaining the original application
 
 Use the [original project releases](https://github.com/partridgeworks/webos-launcher/releases) as the starting point. The exact compatible release is not independently established; the input SHA-256 check in the patch script is mandatory. Full SDK packaging has not been verified. The prebuilt neutral IPK is available under option A; no original-graphics IPK is distributed.
+
+## Common deployment checklist
+
+This is a proposed manual deployment sequence, not a hardware-validated installer. Read README sections 1–6, keep independent root SSH access, and back up existing files and key mappings before proceeding. Both editions use `com.webosbrew.launcher-test`; installing another edition may replace it. The original app was present on the tested TV, but its installation is not an established prerequisite for the neutral edition.
+
+1. Install the selected IPK using Dev Manager and verify apps, inputs and clock. The app is hidden from the normal app list by its manifest; use Dev Manager launch if supported, or the validated WAM method. Stop if validation fails.
+2. On the TV, prepare `/media/developer/launcher-home-prep/` if absent. From the computer, use your trusted SSH file-transfer method (for example SCP if supported by your TV) to transfer the files below. Do not overwrite existing files without backups. Stage boot hooks outside init.d until ready.
+
+| Repository file | TV destination |
+| --- | --- |
+| `config/wam-launch.json` | `/media/developer/launcher-home-prep/wam-launch.json` |
+| `scripts/home-standin.sh` | `/media/developer/launcher-home-prep/home-standin.sh` |
+| `scripts/10-custom-home` | `/var/lib/webosbrew/init.d/10-custom-home` (only after validation) |
+| `scripts/20-block-fw-updates` | `/var/lib/webosbrew/init.d/20-block-fw-updates` (optional, only after review) |
+
+3. Check the descriptor against the actual installed app ID and path. Run the manual WAM command in README section 2 over root SSH. Confirm the Home window works, then configure and test LG Input Hook. Do not proceed if anything fails.
+4. Review the stand-in and boot hook, run `sh -n` on each shell script, and make the stand-in executable. Ensure no conflicting Home mount or hook exists. Only then place the reviewed boot hook in init.d and make it executable. Keep recovery instructions accessible before rebooting.
+5. Reboot and test Home, app exit, HDMI switching, cold boot and QuickStart+ wake. If unsuccessful, follow README section 6 to disable the hook and restore the key mapping. The rollback sequence has not been tested end-to-end.
+6. Firmware mitigation is optional and separate; review README section 5 before enabling it.
+
+The exact upstream IPK for option B remains unidentified. Do not bypass the patch checksum or assume every upstream release is compatible.
