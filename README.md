@@ -35,8 +35,7 @@
 
 
 
-**Main goal of this project was to implement a custom launcher as standin for the original one (independent from the custom launcher itself). Just wanted to provide my experience after weeks of fighting and hundrets of prompts :o)
-Would have been not possible without all the great documentations from [webOS Homebrew community](https://github.com/webosbrew) and [CleanYourTV](https://github.com/lasharor/cleanyourtv-WebOS). Might work also with other custom launchers, choosen one was just one personal prefer.** 
+**The main goal of this project is to integrate an existing custom launcher as a stand-in for LG Home, independently of the launcher itself. I wanted to share my experience after weeks of fighting and hundreds of prompts :o) This would not have been possible without the excellent documentation from the [webOS Homebrew community](https://github.com/webosbrew) and [CleanYourTV](https://github.com/lasharor/cleanyourtv-WebOS). Other custom launchers may work too, but have not been tested; this launcher was my personal preference.** 
 
 
 
@@ -66,7 +65,16 @@ Two experimental installation routes are available. Neither new packaging route 
 
 Follow the [step-by-step local build instructions](INSTALLATION-OPTIONS.md). Obtain the original launcher from upstream, apply the [checksum-gated patch](patches/launcher.patch) using the [patch script](scripts/apply-launcher-patch.py), package it locally and install it using [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop). The exact compatible upstream build remains unidentified; never bypass the checksum checks. See the [verification report](TEST-RESULTS.md).
 
-For either route, install the original launcher first. Validate the separate custom app and manual WAM launch before enabling the Home hook. Neither route is an automatic installer.
+Option B requires a compatible original IPK on your computer. Installing the original app on the TV first reproduces the tested setup, but is not an established technical prerequisite for Option A. Both modified packages use the same app ID; installing one over the other may replace the existing app. Back up before switching. Validate the separate custom app and manual WAM launch before enabling the Home hook. Neither route is an automatic installer.
+
+### Common installation sequence
+
+1. Read the prerequisites and recovery instructions (sections 1 and 6).
+2. Choose A (neutral IPK) or B (local build with original graphics).
+3. Install and validate the separate app using Dev Manager.
+4. Prepare the WAM descriptor and test manual launch; configure LG Input Hook as in section 2.
+5. Transfer and review the stand-in and boot hook using the [deployment checklist](INSTALLATION-OPTIONS.md#common-deployment-checklist), then enable Home integration only after successful validation.
+6. Optionally configure firmware mitigation (section 5).
 
 Reference files: [manifest](config/appinfo.json), [WAM descriptor](config/wam-launch.json), [stand-in](scripts/home-standin.sh), [boot hook](scripts/10-custom-home), [optional firmware hook](scripts/20-block-fw-updates). These are reference files, not an automatic installer.
 
@@ -401,7 +409,7 @@ To disable the extended firmware hook, use `chmod -x /var/lib/webosbrew/init.d/2
 - CleanYourTV: https://github.com/lasharor/cleanyourtv-WebOS
 - FW Block project site: https://ohmybahgosh.dev/fw-block/
 
-The upstream launcher identity, installation options and code license were checked against their public repositories for this revision. Other references and endpoint provenance remain to be independently verified. This is not an official release or endorsement. Before treating this as a reproducible installation guide, confirm the local launcher build and changes, alternate descriptor if needed, endpoint provenance and recovery steps. Model, firmware, SDK and primary descriptor are now confirmed. This may be published as experimental field notes with these limitations visible, not as a ready-to-run installer. No personal details or device identifiers are included. Contributions and compatibility reports would be welcome once published.
+The upstream launcher identity, installation options and code license were checked against their public repositories for this revision. Other references and endpoint provenance remain to be independently verified. This is not an official release or endorsement. Before treating this as a reproducible installation guide, confirm the local launcher build and changes, alternate descriptor if needed, endpoint provenance and recovery steps. Model, firmware, SDK and primary descriptor are now confirmed. These published experimental field notes are not a ready-to-run installer. No personal details or device identifiers are included. Contributions and compatibility reports are welcome.
 
 ## Original application and distribution limits
 
