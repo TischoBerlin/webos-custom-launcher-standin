@@ -47,7 +47,24 @@ Community field notes from a rooted LG webOS television, December 2026. Revision
 
 ## Installation choices
 
-This revision supplies documentation and a checksum-gated local patch, not an IPK. See [local build instructions](INSTALLATION-OPTIONS.md), [patch](patches/launcher.patch), [patch script](scripts/apply-launcher-patch.py) and [verification report](TEST-RESULTS.md). Full packaging and installation remain untested; binary redistribution is on hold. Install the original launcher using [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop) first. Do not enable the Home hook until the separate custom app and manual WAM launch are validated.
+Two installation routes are planned, but only the local build route is currently documented for use. Neither new packaging route has been tested on a TV.
+
+| | Option A — Prebuilt neutral IPK | Option B — Local build |
+| --- | --- | --- |
+| Availability | **Not yet available** | **Available as experimental instructions** |
+| Method | Install a prepared IPK using webOS Dev Manager | Patch and package the original launcher on your computer |
+| Requirements | Rooted TV and webOS Dev Manager (once released) | Rooted TV, original compatible IPK, Linux or WSL, Python 3, GNU patch, ar, tar and webOS CLI |
+| Validation | Experimental candidate; not hardware-tested | Full packaging and installation not yet hardware-tested |
+
+### Option A — Prebuilt neutral IPK (not yet available)
+
+An experimental neutral package exists, but binary distribution is on hold pending third-party licence review. There is no downloadable modified IPK in this release.
+
+### Option B — Build your own IPK (experimental)
+
+Follow the [step-by-step local build instructions](INSTALLATION-OPTIONS.md). Obtain the original launcher from upstream, apply the [checksum-gated patch](patches/launcher.patch) using the [patch script](scripts/apply-launcher-patch.py), package it locally and install it using [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop). The exact compatible upstream build remains unidentified; never bypass the checksum checks. See the [verification report](TEST-RESULTS.md).
+
+For either route, install the original launcher first. Validate the separate custom app and manual WAM launch before enabling the Home hook. Neither route is an automatic installer.
 
 Reference files: [manifest](config/appinfo.json), [WAM descriptor](config/wam-launch.json), [stand-in](scripts/home-standin.sh), [boot hook](scripts/10-custom-home), [optional firmware hook](scripts/20-block-fw-updates). These are reference files, not an automatic installer.
 
