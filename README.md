@@ -41,26 +41,26 @@ Would have been not possible without all the great documentations from [webOS Ho
 
 
 
-The recovered launcher carries an MIT license (Copyright (c) 2026 webos-launcher contributors), with third-party assets excluded. See [credits](CREDITS.md). Binary redistribution remains pending review.
+The recovered launcher carries an MIT license (Copyright (c) 2026 webos-launcher contributors), with third-party assets excluded. See [credits](CREDITS.md). The experimental neutral IPK is available; original third-party graphics are not redistributed in that package.
 
-Community field notes from a rooted LG webOS television, December 2026. Revision 0.5 — documentation and patch preview (review draft).
+Community field notes from a rooted LG webOS television, December 2026. Revision 0.5.1 — experimental neutral IPK and local patch preview.
 
 ## Installation choices
 
-Two installation routes are planned, but only the local build route is currently documented for use. Neither new packaging route has been tested on a TV.
+Two experimental installation routes are available. Neither new packaging route has been tested on a TV.
 
 | | Option A — Prebuilt neutral IPK | Option B — Local build |
 | --- | --- | --- |
-| Availability | **Not yet available** | **Available as experimental instructions** |
+| Availability | **[Download IPK](https://github.com/TischoBerlin/webos-custom-launcher-standin/releases/download/v0.5.1/com.webosbrew.launcher-test_1.0.0_all-neutral-UNTESTED.ipk) — untested** | **Available as experimental instructions** |
 | Method | Install a prepared IPK using webOS Dev Manager | Patch and package the original launcher on your computer |
-| Requirements | Rooted TV and webOS Dev Manager (once released) | Rooted TV, original compatible IPK, Linux or WSL, Python 3, GNU patch, ar, tar and webOS CLI |
+| Requirements | Rooted TV and webOS Dev Manager | Rooted TV, original compatible IPK, Linux or WSL, Python 3, GNU patch, ar, tar and webOS CLI |
 | Validation | Experimental candidate; not hardware-tested | Full packaging and installation not yet hardware-tested |
 
 **Visual differences:** Option A uses neutral placeholder icons instead of the original app logos and input graphics. Option B retains the original graphical assets from the user's compatible upstream package for local use. The launcher preview photograph above illustrates the configuration with original graphics, not the Neutral Edition. Neither option comes with a guarantee of functionality.
 
-### Option A — Prebuilt neutral IPK (not yet available)
+### Option A — Prebuilt neutral IPK (experimental, untested)
 
-An experimental neutral package exists, but binary distribution is on hold pending third-party licence review. There is no downloadable modified IPK in this release.
+[Download the neutral IPK](https://github.com/TischoBerlin/webos-custom-launcher-standin/releases/download/v0.5.1/com.webosbrew.launcher-test_1.0.0_all-neutral-UNTESTED.ipk) from [v0.5.1](https://github.com/TischoBerlin/webos-custom-launcher-standin/releases/tag/v0.5.1). Verify SHA-256 against the release notes, install using webOS Dev Manager and test standalone operation before proceeding to section 2. See [installation instructions](INSTALLATION-OPTIONS.md). This package has not been tested on hardware.
 
 ### Option B — Build your own IPK (experimental)
 
@@ -94,7 +94,7 @@ Reference files: [manifest](config/appinfo.json), [WAM descriptor](config/wam-la
 
 ### Original launcher and credits
 
-The starting launcher was [partridgeworks/webos-launcher](https://github.com/partridgeworks/webos-launcher), original app ID `works.partridge.webos-launcher`. Obtain the original package from [upstream releases](https://github.com/partridgeworks/webos-launcher/releases) or search for Launcher in Homebrew Channel. Upstream describes a webOS 6 / Chrome 79 target and MIT-licensed code; third-party icons have separate rights. This revision includes a JavaScript patch, but no launcher IPK or separate third-party graphics. The upstream project is not responsible for our system-level modifications.
+The starting launcher was [partridgeworks/webos-launcher](https://github.com/partridgeworks/webos-launcher), original app ID `works.partridge.webos-launcher`. Obtain the original package from [upstream releases](https://github.com/partridgeworks/webos-launcher/releases) or search for Launcher in Homebrew Channel. Upstream describes a webOS 6 / Chrome 79 target and MIT-licensed code; third-party icons have separate rights. This revision includes a JavaScript patch and an experimental neutral IPK via Releases, without the original third-party graphics. The upstream project is not responsible for our system-level modifications.
 
 Our working local variant was installed as `com.webosbrew.launcher-test`. The original app remained installed but was no longer the Home key target. A local IPK has now been recovered; the precise upstream build and reproducible packaging procedure are not yet established; installing upstream alone does not reproduce our tested variant. Do not assume changing the ID alone is sufficient.
 
@@ -121,7 +121,7 @@ The upstream author's test on an OLED C1 with webOS 6.5 is not evidence that our
 
 A rooted television, working root SSH, Homebrew Channel startup hooks under `/var/lib/webosbrew/init.d/`, and a compatible custom launcher are required. Keep an independent recovery route and backups. Do not disable SSH or change existing input hooks. Inspect existing mounts and scripts before installing anything.
 
-The tested custom launcher app ID was `com.webosbrew.launcher-test`, installed under `/media/developer/apps/usr/palm/applications/`. This ID is specific to the tested setup; it is not a publicly supplied launcher package. A recovered JavaScript patch is included; the complete upstream project and assets are not supplied. The exact working WAM descriptor and installed manifest are recorded below. Validate the local app before attempting the native Home replacement.
+The tested custom launcher app ID was `com.webosbrew.launcher-test`, installed under `/media/developer/apps/usr/palm/applications/`. This ID is specific to the tested setup; the experimental neutral IPK uses this same ID. A recovered JavaScript patch is included; the complete upstream project and assets are not supplied. The exact working WAM descriptor and installed manifest are recorded below. Validate the local app before attempting the native Home replacement.
 
 The native LG Home executable is `/usr/bin/com.webos.app.home`. Rather than overwriting it, the working setup bind-mounts a shell stand-in over that path. The stand-in asks WebAppMgr to launch the custom app with `defaultWindowType` set to `home`, using a locally validated JSON descriptor. SAM remains responsible for native Home lifecycle events.
 
@@ -405,11 +405,11 @@ The upstream launcher identity, installation options and code license were check
 
 ## Original application and distribution limits
 
-Obtain the original launcher from the [official upstream project](https://github.com/partridgeworks/webos-launcher) or its [releases](https://github.com/partridgeworks/webos-launcher/releases). This independent integration is not a replacement for upstream. The exact compatible upstream release has not been independently identified; the patch script checks the required input hash. No prebuilt IPK is distributed here. The review patch includes bundled JavaScript. Inspection found a runtime PNG data URI constructor, not an embedded PNG payload. The [upstream third-party notice](https://github.com/partridgeworks/webos-launcher/blob/main/THIRD_PARTY_NOTICES.md) has been located; exact release correspondence remains unverified. The full SDK packaging workflow remains untested.
+Obtain the original launcher from the [official upstream project](https://github.com/partridgeworks/webos-launcher) or its [releases](https://github.com/partridgeworks/webos-launcher/releases). This independent integration is not a replacement for upstream. The exact compatible upstream release has not been independently identified; the patch script checks the required input hash. Only the experimental neutral IPK is distributed via v0.5.1; the original-graphics edition must be built locally. The review patch includes bundled JavaScript. Inspection found a runtime PNG data URI constructor, not an embedded PNG payload. The [upstream third-party notice](https://github.com/partridgeworks/webos-launcher/blob/main/THIRD_PARTY_NOTICES.md) has been located; exact release correspondence remains unverified. The full SDK packaging workflow remains untested.
 
 ## Contributing & Acknowledgements
 
-Compatibility reports, troubleshooting findings, documentation improvements and carefully reviewed pull requests are welcome. Please include your TV model, firmware and webOS version when reporting results, and remove private information from logs. Open an [issue](https://github.com/TischoBerlin/webos-custom-home/issues) to share findings.
+Compatibility reports, troubleshooting findings, documentation improvements and carefully reviewed pull requests are welcome. Please include your TV model, firmware and webOS version when reporting results, and remove private information from logs. Open an [issue](https://github.com/TischoBerlin/webos-custom-launcher-standin/issues) to share findings.
 
 This project builds on the extensive groundwork of the open-source webOS community. Special thanks to:
 
