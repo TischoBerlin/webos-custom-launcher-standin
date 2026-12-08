@@ -56,6 +56,8 @@ Two installation routes are planned, but only the local build route is currently
 | Requirements | Rooted TV and webOS Dev Manager (once released) | Rooted TV, original compatible IPK, Linux or WSL, Python 3, GNU patch, ar, tar and webOS CLI |
 | Validation | Experimental candidate; not hardware-tested | Full packaging and installation not yet hardware-tested |
 
+**Visual differences:** Option A uses neutral placeholder icons instead of the original app logos and input graphics. Option B retains the original graphical assets from the user's compatible upstream package for local use. The launcher preview photograph above illustrates the configuration with original graphics, not the Neutral Edition. Neither option comes with a guarantee of functionality.
+
 ### Option A — Prebuilt neutral IPK (not yet available)
 
 An experimental neutral package exists, but binary distribution is on hold pending third-party licence review. There is no downloadable modified IPK in this release.
